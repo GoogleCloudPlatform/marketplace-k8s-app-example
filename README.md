@@ -69,6 +69,8 @@ you can override them by exporting the appropriate environment variables:
 
 ```shell
 export REGISTRY=gcr.io/your-registry
+# Follow instuctions at https://github.com/GoogleCloudPlatform/marketplace-k8s-app-tools to publish this container to your own artifact registry
+export MP_TOOLS_ARTIFACT_REGISTRY=gcr.io/your-cloud-marketplace-tools-registry
 export NAMESPACE=your-namespace
 export APP_INSTANCE_NAME=your-installation-name
 export APP_TAG=your-tag

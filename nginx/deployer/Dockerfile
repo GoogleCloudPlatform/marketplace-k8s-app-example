@@ -29,7 +29,7 @@ RUN cat /tmp/apptest/schema.yaml \
     && mv /tmp/apptest/schema.yaml.new /tmp/apptest/schema.yaml
 
 
-FROM gcr.io/cloud-marketplace-tools/k8s/deployer_helm
+FROM $(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/deployer_helm
 COPY --from=build /tmp/nginx.tar.gz /data/chart/
 COPY --from=build /tmp/test/nginx.tar.gz /data-test/chart/
 COPY apptest/deployer/schema.yaml /data-test/
