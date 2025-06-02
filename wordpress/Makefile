@@ -125,8 +125,8 @@ app/build:: .build/wordpress/deployer \
                                      .build/var/RELEASE \
                                      | .build/wordpress
 	$(call print_target, $@)
-	docker pull gcr.io/cloud-marketplace-tools/metering/ubbagent:0.1.0
-	docker tag gcr.io/cloud-marketplace-tools/metering/ubbagent:0.1.0 "$(REGISTRY)/$(APP_ID)/ubbagent:$(TRACK)"
+	docker pull $(MP_TOOLS_ARTIFACT_REGISTRY)/metering/ubbagent:0.1.0
+	docker tag $(MP_TOOLS_ARTIFACT_REGISTRY)/metering/ubbagent:0.1.0 "$(REGISTRY)/$(APP_ID)/ubbagent:$(TRACK)"
 	docker tag "$(REGISTRY)/$(APP_ID)/ubbagent:$(TRACK)" "$(REGISTRY)/$(APP_ID)/ubbagent:$(RELEASE)"
 	docker push "$(REGISTRY)/$(APP_ID)/ubbagent:$(TRACK)"
 	docker push "$(REGISTRY)/$(APP_ID)/ubbagent:$(RELEASE)"

@@ -12,7 +12,7 @@ RUN cat /tmp/apptest/schema.yaml \
     > /tmp/apptest/schema.yaml.new \
     && mv /tmp/apptest/schema.yaml.new /tmp/apptest/schema.yaml
 
-FROM gcr.io/cloud-marketplace-tools/k8s/deployer_envsubst:$MARKETPLACE_TOOLS_TAG
+FROM $(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/deployer_envsubst:$MARKETPLACE_TOOLS_TAG
 
 ARG RELEASE
 

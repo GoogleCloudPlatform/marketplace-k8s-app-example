@@ -62,8 +62,8 @@ steps:
   - -exc
   - |
     TAG="$$(cat MARKETPLACE_TOOLS_TAG)"
-    docker pull "gcr.io/cloud-marketplace-tools/k8s/dev:$$TAG"
-    docker tag "gcr.io/cloud-marketplace-tools/k8s/dev:$$TAG" "gcr.io/cloud-marketplace-tools/k8s/dev:local"
+    docker pull "$(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/dev:$$TAG"
+    docker tag "$(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/dev:$$TAG" "$(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/dev:local"
 
 - id: Initialized
   name: bash
@@ -84,7 +84,7 @@ steps:
   - reporting-secret.json
 
 - id: Verify Wordpress
-  name: gcr.io/cloud-marketplace-tools/k8s/dev:local
+  name: $(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/dev:local
   waitFor:
   - Initialized
   - Fetch Wordpress Reporting Secret
@@ -102,7 +102,7 @@ steps:
 # NGINX Verification
 
 - id: Verify NGINX
-  name: gcr.io/cloud-marketplace-tools/k8s/dev:local
+  name: $(MP_TOOLS_ARTIFACT_REGISTRY)/k8s/dev:local
   waitFor:
   - Initialized
   dir: nginx
