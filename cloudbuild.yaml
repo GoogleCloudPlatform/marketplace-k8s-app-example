@@ -77,8 +77,9 @@ steps:
 # Wordpress Verification
 
 - id: Fetch Wordpress Reporting Secret
-  name: gcr.io/cloud-builders/gsutil
+  name: gcr.io/cloud-builders/gcloud
   args:
+  - storage
   - cp
   - gs://cloud-marketplace-ops-test-kokoro/reporting_secrets/wordpress.yaml
   - reporting-secret.json
